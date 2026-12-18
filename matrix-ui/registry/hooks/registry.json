@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "Use Mobile",
+      "description": "Responsive viewport hook used by Matrix UI components.",
+      "files": [
+        {
+          "path": "use-mobile.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-mobile.ts"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "title": "Use Highlighted Code",
+      "description": "Incremental code-highlighting hook backed by the Matrix UI highlighter utility.",
+      "registryDependencies": [
+        "@matrix-ui/highlighter"
+      ],
+      "files": [
+        {
+          "path": "use-highlighted-code.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-highlighted-code.ts"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    }
+  ]
+}

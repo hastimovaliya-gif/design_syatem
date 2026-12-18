@@ -1,0 +1,20 @@
+{
+  "hostPeerAllowlist": [
+    "react",
+    "react-dom"
+  ],
+  "ownershipPolicy": {
+    "allowedOwnership": [
+      "matrix-source",
+      "upstream-forward",
+      "matrix-composition"
+    ],
+    "upstreamMirrorEligibleOwnership": "matrix-source",
+    "upstreamSyncProtectedOwnership": [
+      "upstream-forward",
+      "matrix-composition"
+    ],
+    "requiresExplicitAllowlist": true,
+    "requiresImmutableCommit": true
+  }
+}

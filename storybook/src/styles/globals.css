@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "tw-animate-css";
+@import "../../../matrix-ui/tokens/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@source "../../stories";
+@source "../../../docs";
+@source "../../../matrix-ui/registry";

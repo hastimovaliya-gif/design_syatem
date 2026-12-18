@@ -1,0 +1,16 @@
+{
+    "$schema": "https://ui.shadcn.com/schema/registry.json",
+    "name": "matrix-ui",
+    "homepage": "https://registry.matrix-ui.example.com",
+    "include": [
+        "registry/base/registry.json",
+        "registry/fonts/registry.json",
+        "registry/ui/registry.json",
+        "registry/blocks/registry.json",
+        "registry/components/registry.json",
+        "registry/hooks/registry.json",
+        "registry/lib/registry.json",
+        "registry/styles/registry.json",
+        "registry/pages/registry.json"
+    ]
+}

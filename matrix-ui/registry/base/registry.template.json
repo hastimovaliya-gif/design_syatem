@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:base",
+      "title": "Theme",
+      "description": "Neutral semantic theme foundation for Tailwind CSS v4.",
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "experimental",
+          "theme": "default"
+        }
+      }
+    }
+  ]
+}

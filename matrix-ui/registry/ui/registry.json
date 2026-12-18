@@ -1,0 +1,1731 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Matrix UI Accordion component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Matrix UI Alert Dialog component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Matrix UI Alert component candidate. Pending platform review.",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Matrix UI Aspect Ratio component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "aspect-ratio.tsx",
+          "type": "registry:ui",
+          "target": "@ui/aspect-ratio.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Matrix UI Attachment component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "attachment.tsx",
+          "type": "registry:ui",
+          "target": "@ui/attachment.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Matrix UI Avatar component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Matrix UI Badge component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "badge.tsx",
+          "type": "registry:ui",
+          "target": "@ui/badge.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Matrix UI Breadcrumb component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "@ui/breadcrumb.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Matrix UI Bubble component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "bubble.tsx",
+          "type": "registry:ui",
+          "target": "@ui/bubble.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Matrix UI Button Group component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Matrix UI Button built on Base UI and semantic theme tokens.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "lucide-react@0.487.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Matrix UI Calendar component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "lucide-react@0.487.0",
+        "react-day-picker@10.0.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "calendar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/calendar.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Matrix UI Card component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Matrix UI Carousel component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "embla-carousel-react@8.6.0",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "carousel.tsx",
+          "type": "registry:ui",
+          "target": "@ui/carousel.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Matrix UI Chart component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "recharts@3.8.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Matrix UI Checkbox component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "checkbox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/checkbox.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Matrix UI Code Block component candidate. Pending platform review.",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Matrix UI Collapsible component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Matrix UI Combobox component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button",
+        "@matrix-ui/input-group"
+      ],
+      "files": [
+        {
+          "path": "combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Matrix UI Context Menu component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Matrix UI Dialog component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dialog.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Matrix UI Direction component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "direction.tsx",
+          "type": "registry:ui",
+          "target": "@ui/direction.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Matrix UI Drawer component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Matrix UI Dropdown Menu component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/dropdown-menu.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Matrix UI Empty component candidate. Pending platform review.",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "empty.tsx",
+          "type": "registry:ui",
+          "target": "@ui/empty.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Matrix UI Field component candidate. Pending platform review.",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/label",
+        "@matrix-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/field.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Matrix UI Hover Card component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "hover-card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/hover-card.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Matrix UI Input Group component candidate. Pending platform review.",
+      "dependencies": [
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button",
+        "@matrix-ui/input",
+        "@matrix-ui/textarea"
+      ],
+      "files": [
+        {
+          "path": "input-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-group.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "Matrix UI Input OTP component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "input-otp@1.5.0",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "input-otp.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input-otp.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Matrix UI Input component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/input.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Matrix UI Item component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "item.tsx",
+          "type": "registry:ui",
+          "target": "@ui/item.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Matrix UI Kbd component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "kbd.tsx",
+          "type": "registry:ui",
+          "target": "@ui/kbd.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Matrix UI Label component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "label.tsx",
+          "type": "registry:ui",
+          "target": "@ui/label.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Matrix UI Marker component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "marker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/marker.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Matrix UI Menubar component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "menubar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menubar.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Matrix UI Message Scroller component candidate. Pending platform review.",
+      "dependencies": [
+        "@shadcn/react@0.3.1",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "message-scroller.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message-scroller.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Matrix UI Message component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "message.tsx",
+          "type": "registry:ui",
+          "target": "@ui/message.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "Matrix UI Native Select component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "native-select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/native-select.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Matrix UI Navigation Menu component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/navigation-menu.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Matrix UI Pagination component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Matrix UI Popover component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "popover.tsx",
+          "type": "registry:ui",
+          "target": "@ui/popover.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Matrix UI Progress component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "progress.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Matrix UI Questionnaire component candidate. Pending platform review.",
+      "dependencies": [
+        "@shadcn/react@0.3.1",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "questionnaire.tsx",
+          "type": "registry:ui",
+          "target": "@ui/questionnaire.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Matrix UI Radio Group component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "radio-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/radio-group.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Matrix UI Resizable component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "react-resizable-panels@4.27.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "resizable.tsx",
+          "type": "registry:ui",
+          "target": "@ui/resizable.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Matrix UI Scroll Area component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "@ui/scroll-area.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Matrix UI Select component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Orientation-aware separator built on Base UI.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "separator.tsx",
+          "type": "registry:ui",
+          "target": "@ui/separator.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Matrix UI Sheet component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "sheet.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sheet.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Matrix UI Sidebar component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button",
+        "@matrix-ui/input",
+        "@matrix-ui/separator",
+        "@matrix-ui/sheet",
+        "@matrix-ui/skeleton",
+        "@matrix-ui/tooltip",
+        "@matrix-ui/use-mobile"
+      ],
+      "files": [
+        {
+          "path": "sidebar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/sidebar.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Matrix UI Skeleton component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "skeleton.tsx",
+          "type": "registry:ui",
+          "target": "@ui/skeleton.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Matrix UI Slider component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "slider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/slider.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Matrix UI Spinner component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "spinner.tsx",
+          "type": "registry:ui",
+          "target": "@ui/spinner.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Matrix UI Switch component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "switch.tsx",
+          "type": "registry:ui",
+          "target": "@ui/switch.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Matrix UI Table component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Matrix UI Tabs component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "tabs.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tabs.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Matrix UI Textarea component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "textarea.tsx",
+          "type": "registry:ui",
+          "target": "@ui/textarea.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Matrix UI Toast component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/button"
+      ],
+      "files": [
+        {
+          "path": "toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Matrix UI Toggle Group component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/toggle"
+      ],
+      "files": [
+        {
+          "path": "toggle-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle-group.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Matrix UI Toggle component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority@0.7.1",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "toggle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toggle.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Matrix UI Tooltip component candidate. Pending platform review.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "cn@0.5.2"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "tooltip.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tooltip.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Matrix UI Trace component candidate. Pending platform review.",
+      "dependencies": [
+        "cn@0.5.2",
+        "lucide-react@0.487.0"
+      ],
+      "registryDependencies": [
+        "@matrix-ui/theme",
+        "@matrix-ui/collapsible"
+      ],
+      "files": [
+        {
+          "path": "trace.tsx",
+          "type": "registry:ui",
+          "target": "@ui/trace.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    }
+  ]
+}

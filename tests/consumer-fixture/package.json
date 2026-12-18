@@ -1,0 +1,48 @@
+{
+  "name": "@matrix-ui/consumer-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test:installed": "vitest run --config vitest.config.ts",
+    "typecheck": "tsc -b --pretty false",
+    "build": "tsc -b && vite build"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@shadcn/react": "0.3.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cn": "0.5.2",
+    "embla-carousel-react": "8.6.0",
+    "input-otp": "1.5.0",
+    "lucide-react": "0.487.0",
+    "react": "catalog:",
+    "react-day-picker": "10.0.2",
+    "react-dom": "catalog:",
+    "react-resizable-panels": "4.27.0",
+    "recharts": "3.8.0",
+    "tailwind-merge": "3.7.0"
+  },
+  "devDependencies": {
+    "@storybook/react": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@testing-library/dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitest/browser": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "axe-core": "catalog:",
+    "playwright": "catalog:",
+    "shadcn": "catalog:",
+    "tailwindcss": "catalog:",
+    "tw-animate-css": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

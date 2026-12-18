@@ -1,0 +1,32 @@
+{
+  "name": "matrix-ui-platform",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.13.1 <27"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @matrix-ui/storybook storybook",
+    "check": "pnpm --filter @matrix-ui/registry check && pnpm --filter @matrix-ui/storybook typecheck && pnpm check:storybook-vitest && pnpm test:installed",
+    "registry:build": "pnpm --filter @matrix-ui/registry registry:build",
+    "test:storybook": "pnpm --filter @matrix-ui/storybook test-storybook",
+    "test:installed": "pnpm --filter @matrix-ui/consumer-fixture test:installed",
+    "build:storybook": "pnpm --filter @matrix-ui/storybook build-storybook",
+    "license:audit": "license-checker --onlyAllow 'MIT;Apache-2.0;BSD-2-Clause;BSD-3-Clause;ISC;0BSD;CC0-1.0;Unlicense;MPL-2.0;OFL-1.1' --summary",
+    "check:storybook-vitest": "pnpm --filter @matrix-ui/storybook exec vitest run --project=storybook",
+    "test:scaffold:e2e": "node matrix-ui/scripts/test-scaffold-e2e.mjs",
+    "fixture:verify": "node matrix-ui/scripts/verify-consumer-fixture.mjs",
+    "add": "node matrix-ui/scripts/add-item.mjs",
+    "remove": "node matrix-ui/scripts/remove-item.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@lizenz/checker": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-react-hooks": "catalog:",
+    "globals": "catalog:",
+    "semver": "catalog:",
+    "typescript-eslint": "catalog:"
+  }
+}

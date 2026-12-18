@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Matrix UI Utilities",
+      "description": "Shared class-name composition utility.",
+      "dependencies": [
+        "cn@0.5.2"
+      ],
+      "files": [
+        {
+          "path": "utils.ts",
+          "type": "registry:lib",
+          "target": "@lib/utils.ts"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "stable"
+        }
+      }
+    },
+    {
+      "name": "highlighter",
+      "type": "registry:lib",
+      "title": "Highlighter",
+      "description": "Lazy-loaded Shiki highlighter utility used by Matrix UI code-related features.",
+      "dependencies": [
+        "shiki@4.6.0"
+      ],
+      "files": [
+        {
+          "path": "highlighter.tsx",
+          "type": "registry:lib",
+          "target": "@lib/highlighter.tsx"
+        }
+      ],
+      "meta": {
+        "matrix": {
+          "owner": "matrix-ui",
+          "ownership": "matrix-source",
+          "lifecycle": "draft"
+        }
+      }
+    }
+  ]
+}

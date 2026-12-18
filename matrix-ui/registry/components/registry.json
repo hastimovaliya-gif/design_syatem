@@ -1,0 +1,38 @@
+{
+    "$schema": "https://ui.shadcn.com/schema/registry.json",
+    "items": [
+        {
+            "name": "camera-preview-tile",
+            "type": "registry:component",
+            "title": "Camera Preview Tile",
+            "description": "Reusable camera video preview with local video and MediaStream playback, status, seeking, audio and fullscreen controls.",
+            "dependencies": [
+                "lucide-react@0.487.0"
+            ],
+            "registryDependencies": [
+                "@matrix-ui/theme",
+                "@matrix-ui/utils",
+                "@matrix-ui/alert",
+                "@matrix-ui/badge",
+                "@matrix-ui/button",
+                "@matrix-ui/card",
+                "@matrix-ui/slider",
+                "@matrix-ui/spinner"
+            ],
+            "files": [
+                {
+                    "path": "camera-preview-tile.tsx",
+                    "type": "registry:component",
+                    "target": "@components/camera-preview-tile.tsx"
+                }
+            ],
+            "meta": {
+                "matrix": {
+                    "owner": "matrix-ui",
+                    "ownership": "matrix-source",
+                    "lifecycle": "draft"
+                }
+            }
+        }
+    ]
+}

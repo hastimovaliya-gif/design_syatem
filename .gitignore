@@ -1,0 +1,12 @@
+node_modules/
+**/dist/
+coverage/
+storybook-static/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vitest/

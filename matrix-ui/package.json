@@ -1,0 +1,46 @@
+{
+    "name": "@matrix-ui/registry",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "theme:build": "node scripts/build-theme-registry.mjs",
+        "registry:validate": "shadcn registry validate && node scripts/validate-registry.mjs",
+        "registry:build": "pnpm theme:build && pnpm registry:validate && node scripts/clean-registry-dist.mjs && shadcn build registry.json --output ./dist/r",
+        "theme:accessibility": "node scripts/theme-accessibility-audit.mjs",
+        "theme:accessibility:strict": "node scripts/theme-accessibility-audit.mjs --strict",
+        "check:release": "pnpm check && pnpm registry:build && pnpm theme:accessibility:strict",
+        "lint": "eslint registry scripts tests vitest.config.ts --max-warnings=0",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run --config vitest.config.ts",
+        "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm registry:validate"
+    },
+    "devDependencies": {
+        "@base-ui/react": "catalog:",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "@types/react-dom": "catalog:",
+        "class-variance-authority": "catalog:",
+        "clsx": "catalog:",
+        "lucide-react": "catalog:",
+        "postcss": "catalog:",
+        "react": "catalog:",
+        "react-dom": "catalog:",
+        "semver": "catalog:",
+        "shadcn": "catalog:",
+        "tailwind-merge": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    },
+    "dependencies": {
+        "@shadcn/react": "catalog:",
+        "cmdk": "catalog:",
+        "cn": "catalog:",
+        "embla-carousel-react": "catalog:",
+        "input-otp": "catalog:",
+        "react-day-picker": "catalog:",
+        "react-is": "catalog:",
+        "react-resizable-panels": "catalog:",
+        "recharts": "catalog:",
+        "shiki": "catalog:"
+    }
+}
