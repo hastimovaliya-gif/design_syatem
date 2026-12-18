@@ -24,6 +24,66 @@ export default mergeConfig(
             }
         },
 
+        // Pre-bundle every third-party module the tests import. On a cold cache
+        // (e.g. a fresh CI runner) Vite otherwise discovers dependencies while
+        // tests are already running, re-optimizes, and reloads the browser mid-run.
+        // That breaks the files running at that moment ("Vite unexpectedly reloaded
+        // a test", "iframe did not become ready"). Locally the cache is warm, so the
+        // problem only shows up in CI. Arrays are concatenated with vite.config.ts.
+        optimizeDeps: {
+            include: [
+                "react",
+                "react/jsx-runtime",
+                "react/jsx-dev-runtime",
+                "react-dom",
+                "react-dom/client",
+                "@testing-library/react",
+                "@storybook/react",
+                "axe-core",
+                "cn",
+                "class-variance-authority",
+                "lucide-react",
+                "recharts",
+                "react-resizable-panels",
+                "react-day-picker",
+                "input-otp",
+                "embla-carousel-react",
+                "@shadcn/react/questionnaire",
+                "@shadcn/react/message-scroller",
+                "@base-ui/react",
+                "@base-ui/react/accordion",
+                "@base-ui/react/alert-dialog",
+                "@base-ui/react/avatar",
+                "@base-ui/react/button",
+                "@base-ui/react/checkbox",
+                "@base-ui/react/collapsible",
+                "@base-ui/react/context-menu",
+                "@base-ui/react/dialog",
+                "@base-ui/react/direction-provider",
+                "@base-ui/react/drawer",
+                "@base-ui/react/input",
+                "@base-ui/react/menu",
+                "@base-ui/react/menubar",
+                "@base-ui/react/merge-props",
+                "@base-ui/react/navigation-menu",
+                "@base-ui/react/popover",
+                "@base-ui/react/preview-card",
+                "@base-ui/react/progress",
+                "@base-ui/react/radio",
+                "@base-ui/react/radio-group",
+                "@base-ui/react/scroll-area",
+                "@base-ui/react/select",
+                "@base-ui/react/slider",
+                "@base-ui/react/switch",
+                "@base-ui/react/tabs",
+                "@base-ui/react/toast",
+                "@base-ui/react/toggle",
+                "@base-ui/react/toggle-group",
+                "@base-ui/react/tooltip",
+                "@base-ui/react/use-render"
+            ]
+        },
+
         test: {
             include: [
                 "tests/**/*.test.ts",
