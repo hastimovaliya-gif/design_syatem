@@ -1,0 +1,38 @@
+name: Scaffold E2E
+
+# Slower lifecycle test: add -> registry build -> CLI install -> validate -> cleanup.
+on:
+  pull_request:
+    paths:
+      - "matrix-ui/**"
+      - "tests/consumer-fixture/**"
+      - "pnpm-workspace.yaml"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/scaffold-e2e.yml"
+  schedule:
+    - cron: "0 2 * * *" # nightly, 02:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: scaffold-e2e-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold-e2e:
+    name: Scaffold lifecycle E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          playwright: "true"
+
+      - name: Scaffold lifecycle E2E
+        run: pnpm test:scaffold:e2e
+
+      - name: Ensure E2E cleaned up after itself
+        run: git diff --exit-code && test -z "$(git status --porcelain)"

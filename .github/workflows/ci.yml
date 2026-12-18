@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Cancel superseded runs on the same PR/branch.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Fast, browser-free checks: lint, typecheck, unit tests, registry validation.
+  quality:
+    name: Lint, typecheck & unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      # lint -> typecheck -> vitest -> registry validation (shadcn + custom validator)
+      - name: Registry workspace check
+        run: pnpm --filter ./matrix-ui check
+
+      - name: Storybook lint
+        run: pnpm --filter @matrix-ui/storybook lint
+
+      - name: Storybook typecheck
+        run: pnpm --filter @matrix-ui/storybook typecheck
+
+      - name: Consumer fixture typecheck
+        run: pnpm --filter @matrix-ui/consumer-fixture typecheck
+
+  # Real-browser tests (Playwright Chromium).
+  browser-tests:
+    name: Browser tests (Storybook + installed fixture)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          playwright: "true"
+
+      - name: Storybook Vitest (browser project)
+        run: pnpm check:storybook-vitest
+
+      - name: Installed-consumer tests (ui, a11y, integration)
+        run: pnpm test:installed
+
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-failures
+          path: |
+            **/test-results/
+            **/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Build everything, plus the gates the root `pnpm check` does not run.
+  build:
+    name: Build, parity & strict a11y audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - name: Registry build (theme build + validate + shadcn build)
+        run: pnpm registry:build
+
+      - name: Strict theme accessibility audit
+        run: pnpm --filter ./matrix-ui theme:accessibility:strict
+
+      - name: Verify installed fixture matches canonical registry source
+        run: pnpm fixture:verify
+
+      - name: Build Storybook
+        run: pnpm build:storybook
+
+      - name: Build consumer fixture
+        run: pnpm --filter @matrix-ui/consumer-fixture build
+
+      - name: Upload registry build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: registry-dist
+          path: matrix-ui/dist/r
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Storybook static build
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook/storybook-static
+          if-no-files-found: error
+          retention-days: 7
+
+  # Informational only: the repo docs call the license audit an unverified helper,
+  # so it reports but does not block. Remove `continue-on-error` once verified.
+  license-audit:
+    name: License audit (non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm license:audit
+
+  # Single required check for branch protection.
+  ci-success:
+    name: CI Success
+    if: always()
+    needs: [quality, browser-tests, build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all required jobs passed
+        run: |
+          echo "quality:       ${{ needs.quality.result }}"
+          echo "browser-tests: ${{ needs.browser-tests.result }}"
+          echo "build:         ${{ needs.build.result }}"
+          if [[ "${{ needs.quality.result }}" != "success" || \
+                "${{ needs.browser-tests.result }}" != "success" || \
+                "${{ needs.build.result }}" != "success" ]]; then
+            echo "One or more required jobs did not succeed."
+            exit 1
+          fi
