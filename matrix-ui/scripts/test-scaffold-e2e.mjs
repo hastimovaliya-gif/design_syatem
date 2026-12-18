@@ -215,13 +215,20 @@ export function resolvePnpmInvocation(args, {
       return { command: npmExecPath, args, shell: false };
     }
 
+    // Windows command shims are interpreted by cmd.exe, not Node.
+    if (isWindows && [".cmd", ".bat"].includes(extension)) {
+      return { command: npmExecPath, args, shell: true };
+    }
+
     // JavaScript entry points (for example pnpm.cjs) must run through Node.
-    if (!isWindows || ![".cmd", ".bat"].includes(extension)) {
+    if ([".js", ".cjs", ".mjs"].includes(extension)) {
       return { command: nodePath, args: [npmExecPath, ...args], shell: false };
     }
 
-    // Windows command shims are interpreted by cmd.exe, not Node.
-    return { command: npmExecPath, args, shell: true };
+    // Anything else is an executable: newer pnpm releases ship a native binary
+    // with no extension on Linux/macOS (the "ELF" that Node cannot parse as
+    // JavaScript). Spawn it directly.
+    return { command: npmExecPath, args, shell: false };
   }
 
   return {

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # NOTE: dependency versions live in the pnpm `catalog:` in pnpm-workspace.yaml and
+  # are pinned exactly, with registry items declaring matching versions. Dependabot's
+  # catalog support is limited; if updates don't appear, consider Renovate instead.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
