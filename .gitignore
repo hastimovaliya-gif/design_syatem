@@ -15,3 +15,5 @@ release-assets/
 
 cloudflare/registry/.dev.vars
 .wrangler/
+
+release-assets/
