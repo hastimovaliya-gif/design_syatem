@@ -1,12 +1,25 @@
 name: Release
 
-# Triggered by a version tag, e.g. `git tag v0.1.0 && git push origin v0.1.0`.
-# The `release` environment should have required reviewers (manual approval)
-# configured in GitHub: Settings -> Environments -> release.
+# Triggered by a version tag:
+#   v1.2.3          publishes stable items only
+#   v1.2.3-beta.1   publishes experimental and stable items
+#   v1.2.3-alpha.1  publishes every item, including drafts
+#
+# Flow: verify -> (manual approval) -> deploy to Cloudflare -> GitHub release.
+# The `deploy` job uses the `release` environment, which holds the Cloudflare
+# secrets and requires a reviewer to approve (Settings -> Environments -> release).
+#
+# A manual run (workflow_dispatch) verifies and builds the release files but never deploys.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      min_lifecycle:
+        description: Lowest lifecycle to include in this dry run
+        type: choice
+        options: [draft, experimental, stable]
+        default: draft
 
 concurrency:
   group: release
@@ -17,10 +30,24 @@ permissions:
 
 jobs:
   verify:
-    name: Full release verification
+    name: Verify and prepare release files
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      prerelease: ${{ steps.assets.outputs.prerelease }}
+      min_lifecycle: ${{ steps.assets.outputs.min_lifecycle }}
+      item_count: ${{ steps.assets.outputs.item_count }}
     steps:
+      - name: Validate release tag format
+        if: github.ref_type == 'tag'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta)\.[0-9]+)?$ ]]; then
+            echo "::error::Tag '$TAG' is not a valid release tag. Use vX.Y.Z, vX.Y.Z-beta.N or vX.Y.Z-alpha.N."
+            exit 1
+          fi
+
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
         with:
@@ -29,6 +56,20 @@ jobs:
       # registry check -> registry build -> strict theme accessibility gate
       - name: Registry release check
         run: pnpm --filter ./matrix-ui check:release
+
+      # Pick the items for this channel from the freshly verified build. This fails if a
+      # published item depends on one that is left out.
+      - name: Prepare release files (lifecycle filter)
+        id: assets
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+          DISPATCH_MIN_LIFECYCLE: ${{ inputs.min_lifecycle }}
+        run: |
+          if [[ -n "$RELEASE_TAG" ]]; then
+            node matrix-ui/scripts/prepare-release-registry.mjs --tag "$RELEASE_TAG" --out release-assets
+          else
+            node matrix-ui/scripts/prepare-release-registry.mjs --min-lifecycle "${DISPATCH_MIN_LIFECYCLE:-draft}" --out release-assets
+          fi
 
       - name: Storybook lint, typecheck & browser tests
         run: |
@@ -44,46 +85,97 @@ jobs:
       - name: Scaffold lifecycle E2E
         run: pnpm test:scaffold:e2e
 
-      - name: Build Storybook
-        run: pnpm build:storybook
-
-      - name: Package artifacts
-        run: |
-          tar -czf registry-dist.tar.gz -C matrix-ui/dist r
-          tar -czf storybook-static.tar.gz -C storybook storybook-static
-
-      - uses: actions/upload-artifact@v4
+      - name: Upload release files
+        uses: actions/upload-artifact@v4
         with:
-          name: release-artifacts
-          path: |
-            registry-dist.tar.gz
-            storybook-static.tar.gz
+          name: registry-release-assets
+          path: release-assets
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7
 
-  publish:
-    name: Create GitHub pre-release
+  deploy:
+    name: Deploy registry to Cloudflare
     needs: verify
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
-    environment: release # manual approval gate
+    environment: release # manual approval gate; holds the Cloudflare secrets
+    timeout-minutes: 15
+    env:
+      WRANGLER_VERSION: "4.168.0" # keep in sync with the catalog in pnpm-workspace.yaml
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Download release files
+        uses: actions/download-artifact@v4
+        with:
+          name: registry-release-assets
+          path: release-assets
+
+      # The Worker refuses to serve anything until a token exists, so deploying first and
+      # setting the secret second is safe: there is no window where the registry is open.
+      - name: Deploy Worker and release files
+        id: deploy
+        working-directory: cloudflare/registry
+        run: |
+          npx --yes "wrangler@${WRANGLER_VERSION}" deploy | tee deploy.log
+          url="$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' deploy.log | head -n 1)"
+          if [[ -z "$url" ]]; then
+            echo "::error::Could not find the workers.dev address in the deploy output."
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Set registry access token
+        working-directory: cloudflare/registry
+        env:
+          REGISTRY_TOKEN: ${{ secrets.MATRIX_UI_REGISTRY_TOKEN }}
+        run: |
+          printf '%s' "$REGISTRY_TOKEN" | npx --yes "wrangler@${WRANGLER_VERSION}" secret put REGISTRY_TOKEN
+
+      - name: Smoke test the live registry
+        env:
+          REGISTRY_URL: ${{ steps.deploy.outputs.url }}
+          REGISTRY_TOKEN: ${{ secrets.MATRIX_UI_REGISTRY_TOKEN }}
+          EXPECTED_TAG: ${{ github.ref_name }}
+          EXPECTED_ITEM_COUNT: ${{ needs.verify.outputs.item_count }}
+        run: node cloudflare/registry/smoke-test.mjs
+
+  github-release:
+    name: Create GitHub release
+    needs: [verify, deploy]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-artifacts
-
-      # The repo currently has draft/experimental items and no approved production
-      # registry host, so this only attaches build outputs to a PRE-release.
-      - name: Create pre-release
+      # No registry files are attached: the registry is private, so it is only served
+      # by the token-protected Worker. This release is the public changelog and version record.
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          PRERELEASE: ${{ needs.verify.outputs.prerelease }}
+          MIN_LIFECYCLE: ${{ needs.verify.outputs.min_lifecycle }}
+          ITEM_COUNT: ${{ needs.verify.outputs.item_count }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "${GITHUB_REF_NAME}" \
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving it unchanged."
+            exit 0
+          fi
+
+          flag=""
+          if [[ "$PRERELEASE" == "true" ]]; then flag="--prerelease"; fi
+
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TAG" \
             --generate-notes \
-            --prerelease \
-            registry-dist.tar.gz storybook-static.tar.gz
+            --notes "Registry release $TAG: $ITEM_COUNT item(s) at the '$MIN_LIFECYCLE' lifecycle or higher, deployed to the private Matrix UI registry." \
+            $flag
