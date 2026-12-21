@@ -1,0 +1,15 @@
+{
+  // Matrix UI private registry. Serves ../../release-assets (written by
+  // matrix-ui/scripts/prepare-release-registry.mjs) behind a bearer token.
+  "name": "matrix-ui-registry",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-15",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../../release-assets",
+    "binding": "ASSETS",
+    // The Worker must run before assets are served so it can check the token.
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}

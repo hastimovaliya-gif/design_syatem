@@ -10,3 +10,8 @@ test-results/
 .DS_Store
 Thumbs.db
 .vitest/
+
+release-assets/
+
+cloudflare/registry/.dev.vars
+.wrangler/
